@@ -35,11 +35,6 @@ export function ContactSection() {
           </a>
           <ul className="mt-8 space-y-2 text-muted-foreground">
             <li>
-              <a className="hover:text-foreground" href="mailto:matheus081105@gmail.com">
-                matheus081105@gmail.com
-              </a>
-            </li>
-            <li>
               <a
                 className="hover:text-foreground"
                 href="https://www.linkedin.com/in/matheus-eduardo-mendonça-gomes-4aaa57270"
