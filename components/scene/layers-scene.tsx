@@ -61,6 +61,7 @@ export function LayersScene({ children }: { children: React.ReactNode }) {
 
     // Quando a rolagem para entre duas etapas, termina o movimento na etapa da direção
     // em que a pessoa ia: um gesto = uma camada, sem precisar rolar duas vezes.
+    const hasScrollEnd = "onscrollend" in window;
     let lastY = window.scrollY;
     let dir = 1;
     let timer: number | undefined;
@@ -88,7 +89,6 @@ export function LayersScene({ children }: { children: React.ReactNode }) {
         timer = window.setTimeout(settle, 180);
       }
     };
-    const hasScrollEnd = "onscrollend" in window;
 
     update();
     window.addEventListener("scroll", onScroll, { passive: true });

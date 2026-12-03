@@ -14,7 +14,7 @@ export function WorkList({ title, projects }: { title: string; projects: Project
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group grid gap-1 py-6 md:-mx-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_9rem] md:items-baseline md:gap-8 md:rounded-xl md:px-4 md:transition-colors md:hover:bg-card focus-visible:bg-card"
+                className="group grid gap-1 py-6 md:-mx-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_9rem] md:items-baseline md:gap-8 md:rounded-xl md:px-4 md:transition-colors md:hover:bg-card md:focus-visible:bg-card"
               >
                 <strong className="text-[clamp(20px,1.5vw,26px)] font-semibold transition-colors group-hover:text-accent group-focus-visible:text-accent">
                   {project.title}
