@@ -10,18 +10,18 @@ const links = [
 export function AboutSection() {
   return (
     <section id="sobre" className="border-t border-border">
-      <div className="wrap grid gap-10 py-[clamp(72px,8vw,120px)] md:grid-cols-[minmax(220px,320px)_1fr] md:gap-16">
+      <div className="wrap grid gap-10 py-[clamp(72px,8vw,120px)] md:grid-cols-[minmax(220px,clamp(300px,24vw,460px))_1fr] md:gap-16">
         <Image
           src="/img/perfil3.jpg"
           alt="Matheus Eduardo"
           width={640}
           height={800}
-          sizes="(min-width: 768px) 320px, 220px"
-          className="aspect-[4/5] w-full max-w-[220px] rounded-[14px] object-cover md:max-w-none"
+          sizes="(min-width: 768px) 460px, 220px"
+          className="aspect-[4/5] w-full max-w-[220px] rounded-[14px] border border-border object-cover md:max-w-none"
         />
         <div>
           <h2 className="display text-[clamp(28px,3vw,52px)]">Sobre mim</h2>
-          <div className="mt-6 max-w-[58ch] space-y-4 text-[clamp(17px,1.15vw,21px)] leading-relaxed text-muted-foreground">
+          <div className="mt-6 max-w-[62ch] space-y-4 text-[clamp(17px,1.2vw,26px)] leading-relaxed text-muted-foreground">
             <p>
               Programo desde os 14 anos. Tenho formação técnica em multimídia e curso Ciência da Computação, o que me
               deixa à vontade tanto no desenho da tela quanto na arquitetura por trás dela.

@@ -21,7 +21,7 @@ export function WorkList({ title, projects }: { title: string; projects: Project
                 </strong>
                 <span className="text-[17px] leading-snug text-muted-foreground">
                   {project.description}
-                  <span className="mt-1.5 block text-sm text-muted-foreground/80">{project.stack.join(", ")}</span>
+                  <span className="mt-1.5 block text-[15px] text-muted-foreground/80">{project.stack.join(", ")}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 text-[15px] text-muted-foreground transition-colors group-hover:text-foreground md:justify-end">
                   {project.linkLabel}

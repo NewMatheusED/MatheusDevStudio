@@ -33,18 +33,6 @@ export function ContactSection() {
           <a className="btn mt-8" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
             Chamar no WhatsApp
           </a>
-          <ul className="mt-8 space-y-2 text-muted-foreground">
-            <li>
-              <a
-                className="hover:text-foreground"
-                href="https://www.linkedin.com/in/matheus-eduardo-mendonça-gomes-4aaa57270"
-                target="_blank"
-                rel="noreferrer"
-              >
-                LinkedIn
-              </a>
-            </li>
-          </ul>
         </div>
 
         <Form {...form}>

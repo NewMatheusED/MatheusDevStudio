@@ -27,11 +27,11 @@ export function sceneState(progress: number): SceneState {
 
 /**
  * Escala da pilha (base de 430px) para caber na coluna dela.
- * A pilha projetada ocupa cerca de 560px em escala 1; dividir por 760 deixa espaço
+ * A pilha projetada ocupa cerca de 560px em escala 1; dividir por 700 deixa espaço
  * dos dois lados para as etiquetas das camadas.
  */
 export function stackScale(stackWidth: number, viewportWidth: number): number {
   // abaixo de 1000px a pilha fica em cima do texto: segue a largura da tela, com teto
   if (viewportWidth < 1000) return Math.min(0.72, (viewportWidth * 0.5) / 430);
-  return Math.min(1.7, stackWidth / 760);
+  return Math.min(2.3, stackWidth / 700);
 }
