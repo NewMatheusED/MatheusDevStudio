@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { STEP_ANCHORS, sceneState, stackScale, type SceneStep } from "@/lib/scene";
 
 const SCENE_ID = "cena";
+/** pontos onde a rolagem assenta: abertura, as três camadas e o início do fechamento */
+const SNAP_POINTS = [0, ...STEP_ANCHORS, 0.93];
 const StepContext = createContext<SceneStep>(0);
 
 /** Etapa atual da cena: 0 abertura, 1..3 camadas, 4 fechamento. */
@@ -12,15 +14,19 @@ export const useSceneStep = () => useContext(StepContext);
 /** Só para testes e para quem precisa fixar uma etapa fora da cena. */
 export const SceneStepProvider = StepContext.Provider;
 
-/** Rola a página até a camada pedida (1 interface, 2 api, 3 infra). */
-export function goToStep(step: 1 | 2 | 3) {
+function scrollToProgress(progress: number) {
   const scene = document.getElementById(SCENE_ID);
   if (!scene) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   window.scrollTo({
-    top: scene.offsetTop + (scene.offsetHeight - window.innerHeight) * STEP_ANCHORS[step - 1],
+    top: scene.offsetTop + (scene.offsetHeight - window.innerHeight) * progress,
     behavior: reduce ? "auto" : "smooth",
   });
+}
+
+/** Rola a página até a camada pedida (1 interface, 2 api, 3 infra). */
+export function goToStep(step: 1 | 2 | 3) {
+  scrollToProgress(STEP_ANCHORS[step - 1]);
 }
 
 /**
@@ -53,13 +59,47 @@ export function LayersScene({ children }: { children: React.ReactNode }) {
       scene.style.setProperty("--my", `${e.clientY}px`);
     };
 
+    // Quando a rolagem para entre duas etapas, termina o movimento na etapa da direção
+    // em que a pessoa ia: um gesto = uma camada, sem precisar rolar duas vezes.
+    let lastY = window.scrollY;
+    let dir = 1;
+    let timer: number | undefined;
+    const settle = () => {
+      const rect = scene.getBoundingClientRect();
+      const p = -rect.top / (rect.height - window.innerHeight);
+      if (p <= 0.01 || p >= SNAP_POINTS[SNAP_POINTS.length - 1]) return; // fora da cena ou no fechamento
+      const nearest = SNAP_POINTS.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+      if (Math.abs(nearest - p) < 0.012) return; // já está numa etapa
+      const target =
+        Math.abs(nearest - p) < 0.03
+          ? nearest
+          : dir > 0
+            ? SNAP_POINTS.find((a) => a > p)!
+            : [...SNAP_POINTS].reverse().find((a) => a < p)!;
+      scrollToProgress(target);
+    };
+    const onScroll = () => {
+      dir = window.scrollY === lastY ? dir : window.scrollY > lastY ? 1 : -1;
+      lastY = window.scrollY;
+      update();
+      // sem scrollend (navegadores antigos) espera a rolagem parar por um instante
+      if (!hasScrollEnd) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(settle, 180);
+      }
+    };
+    const hasScrollEnd = "onscrollend" in window;
+
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    if (hasScrollEnd) window.addEventListener("scrollend", settle);
     window.addEventListener("resize", update);
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (fine) window.addEventListener("pointermove", onPointer, { passive: true });
     return () => {
-      window.removeEventListener("scroll", update);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", settle);
+      window.clearTimeout(timer);
       window.removeEventListener("resize", update);
       if (fine) window.removeEventListener("pointermove", onPointer);
     };

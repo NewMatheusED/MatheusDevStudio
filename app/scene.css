@@ -17,7 +17,7 @@
   --line: #232a33;
   /* quanto as camadas se afastam quando abertas */
   --spread: 150px;
-  height: 560vh;
+  height: 440vh;
 }
 
 .scene-sticky {
