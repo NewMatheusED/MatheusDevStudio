@@ -32,7 +32,7 @@ export function AboutSection() {
               integrações via OData.
             </p>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3">
+          <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-0">
             {links.map((link) => (
               <li key={link.label}>
                 <a
@@ -40,7 +40,7 @@ export function AboutSection() {
                   download={link.download}
                   target={link.download ? undefined : "_blank"}
                   rel="noreferrer"
-                  className="underline decoration-[#3a4350] underline-offset-[6px] transition-colors hover:decoration-accent"
+                  className="inline-block py-2 underline decoration-[#3a4350] underline-offset-[6px] transition-colors hover:decoration-accent"
                 >
                   {link.label}
                 </a>
